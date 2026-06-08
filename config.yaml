@@ -1,0 +1,40 @@
+# StockTwin Configuration
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+tickers: [AAPL, MSFT, NVDA, AMZN, GOOGL, TSLA, SPY]
+start_date: "2018-01-01"
+end_date:   "2024-12-31"
+
+# ── Prediction Task ───────────────────────────────────────────────────────────
+prediction_horizon: 5       # days ahead to predict
+neutral_threshold:  0.01    # ±1% → NEUTRAL band
+
+# ── Dataset ───────────────────────────────────────────────────────────────────
+seq_len:     20             # sliding-window length (trading days)
+train_ratio: 0.70
+val_ratio:   0.15
+test_ratio:  0.15
+
+# ── Training ──────────────────────────────────────────────────────────────────
+model_type:    lstm          # default model when running main.py without --model
+batch_size:    64
+learning_rate: 0.001
+num_epochs:    100
+dropout:       0.3
+weight_decay:  1.0e-4
+patience:      15            # early-stopping patience
+grad_clip:     1.0           # max-norm gradient clipping
+
+# ── Model Hyperparameters ────────────────────────────────────────────────────
+hidden_size:  128
+num_layers:   2
+num_heads:    4              # transformer multi-head attention heads
+dim_feedforward: 256         # transformer FFN hidden size
+
+# ── Backtest ──────────────────────────────────────────────────────────────────
+transaction_cost: 0.001      # round-trip cost per trade (0.1 %)
+short_on_down:    true       # take short position on DOWN predictions
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+seed:   42
+device: auto                 # "auto" | "cpu" | "cuda" | "mps"
